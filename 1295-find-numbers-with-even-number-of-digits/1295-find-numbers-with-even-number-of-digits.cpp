@@ -1,21 +1,16 @@
 class Solution {
 public:
     int findNumbers(vector<int>& nums) {
+        int res = 0;
 
-        int count = 0;
-        int n = nums.size();
-        for (int i = 0 ; i < n; i++){
-            int digits = 0;
-             while (nums[i] > 0){
-                nums[i]= nums[i]/10;
-                digits++;
-             }
+        for (int num : nums) {
+            int digits = (int)log10(num) + 1;
 
-             if (digits % 2 == 0){
-                count++;
-             }
-
+            if (digits % 2 == 0) {
+                res++;
+            }
         }
-    return count ; 
+
+        return res;
     }
 };
