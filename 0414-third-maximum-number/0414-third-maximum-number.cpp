@@ -1,23 +1,22 @@
-class Solution final {
+class Solution {
 public:
-    constexpr int thirdMax(std::span<const int> nums) const noexcept {
-        std::optional<int> first{}, second{}, third{};
+    int thirdMax(vector<int>& nums) {
 
-        for(int num: nums){
-            if(num == first || num == second || num == third) continue;
+        // Step 1: Convert vector into set
+        set<int> s(nums.begin(), nums.end());
 
-            if(!first.has_value() || num > *first){
-                third = second;
-                second = first;
-                first = num;
-            } else if(!second.has_value() || num > *second){
-                third = second;
-                second = num;
-            } else if(!third.has_value() || num > *third){
-                third = num;
-            }
+        // Step 2: Convert set back into vector
+        vector<int> v(s.begin(), s.end());
+
+        // Step 3: Find size
+        int n = v.size();
+
+        // Step 4: Return third maximum
+        if (n >= 3) {
+            return v[n - 3];
         }
 
-        return third.value_or(*first);
+        // Otherwise return maximum
+        return v[n - 1];
     }
 };
