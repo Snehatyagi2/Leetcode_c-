@@ -1,19 +1,19 @@
-
 class Solution {
 public:
     vector<int> sortArrayByParity(vector<int>& nums) {
-
-        vector<int> ans;
-
-        for (int num : nums) {
-            if (num % 2 == 0) {
-                ans.insert(ans.begin(), num);
+        int i=0,j=nums.size()-1;
+        while(i<j){
+            while(nums[i]%2==0){
+                i++;
+                if(i>=j) break;
             }
-            else {
-                ans.push_back(num);
+            while(nums[j]%2==1){
+                j--;
+                if(i>=j) break;
             }
+            if(i>=j) break;
+            swap(nums[i],nums[j]);
         }
-
-        return ans;
+        return nums;
     }
 };
