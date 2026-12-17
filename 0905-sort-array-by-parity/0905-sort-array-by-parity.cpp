@@ -2,16 +2,29 @@
 class Solution {
 public:
     vector<int> sortArrayByParity(vector<int>& nums) {
-        int l = 0, r = nums.size() - 1;
 
-        while (l < r) {
-            if (nums[l] % 2 > nums[r] % 2)
-                swap(nums[l], nums[r]);
+        vector<int> even;
+        vector<int> odd;
+        vector<int> ans;
 
-            if (nums[l] % 2 == 0) l++;
-            if (nums[r] % 2 == 1) r--;
+        for (int num : nums) {
+
+            if (num % 2 == 0) {
+                even.push_back(num);
+            }
+            else {
+                odd.push_back(num);
+            }
         }
 
-        return nums;
+        for (int num : even) {
+            ans.push_back(num);
+        }
+
+        for (int num : odd) {
+            ans.push_back(num);
+        }
+
+        return ans;
     }
 };
