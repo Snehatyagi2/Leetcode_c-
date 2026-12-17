@@ -2,20 +2,16 @@
 class Solution {
 public:
     int heightChecker(vector<int>& heights) {
-        int freq[101] = {};
 
-        for (int h : heights)
-            freq[h]++;
+        vector<int> expected = heights;
 
-        int count = 0, index = 0;
+        sort(expected.begin(), expected.end());
 
-        for (int h = 1; h <= 100; h++) {
-            while (freq[h] > 0) {
-                if (heights[index] != h)
-                    count++;
+        int count = 0;
 
-                index++;
-                freq[h]--;
+        for (int i = 0; i < heights.size(); i++) {
+            if (heights[i] != expected[i]) {
+                count++;
             }
         }
 
